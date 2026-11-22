@@ -44,7 +44,7 @@ class PipelineTests(unittest.TestCase):
         self.assertIn("Ranking method adapted from", html)
         self.assertNotIn("Method notes", html)
         self.assertNotIn("Native modality · Direct model", html)
-        self.assertIn("Agent scores and coding do not measure", html)
+        self.assertIn("selected scientific tasks with tools", html)
         self.assertIn("Knowledge", html)
         self.assertIn("Science", html)
         self.assertIn("Reasoning", html)
@@ -83,7 +83,7 @@ class PipelineTests(unittest.TestCase):
         (root / "config").mkdir(parents=True, exist_ok=True)
         (root / "config/index.v1.json").write_bytes(Path("config/index.v1.json").read_bytes())
         args = argparse.Namespace(
-            benchmark="hle",
+            benchmark="hle_diamond",
             model="GPT-5.6 Sol (max)",
             score=49.49,
             url="https://artificialanalysis.ai/evaluations/humanitys-last-exam",
@@ -97,7 +97,7 @@ class PipelineTests(unittest.TestCase):
         )
         added = _add_score(root, args)
         self.assertEqual(added["family_id"], "openai/gpt-5.6-sol")
-        self.assertEqual(added["benchmark_id"], "hle")
+        self.assertEqual(added["benchmark_id"], "hle_diamond")
         text = (root / "data/manual/observations.csv").read_text(encoding="utf-8")
         self.assertIn("49.49", text)
         self.assertIn("openai/gpt-5.6-sol", text)

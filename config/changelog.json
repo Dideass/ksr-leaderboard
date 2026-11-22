@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-11-22",
+    "title": "KSR 4.0: frontier science and reasoning",
+    "summary": "Updated benchmark versions and added Vals scientific agent evaluations.",
+    "body": "KSR 4.0 replaces HLE with AA HLE-Diamond, CritPt with AA CritPt v2, and AA-Omniscience with v1.1. LiveBench reasoning and data analysis now use the 2.0 release dated 2026-11-06. Vals Terminal-Bench-Science replaces GPQA Diamond and Vals MysteryMechanism replaces LiveBench Mathematics. CritPt v2 permits offline code execution, while the Vals evaluations use documented agent harnesses; tool eligibility is specified per benchmark. GDP.pdf remains AA All-pass with no tools. The refreshed AA catalog contains 765 configurations; the two Vals boards contain 49 and 35 rows, LiveBench 2.0 has 39 model rows, and ARC supplies 261 eligible observations. The new snapshot has 374 model families, 80 ranked models and all 12 anchors available. New-model coverage includes GPT-6.2 Astra and Sol, Claude Fable 5.2, Gemini 4 Neon and Kimi K3.1 Pro. Scores across KSR 3.6 and 4.0 are not directly comparable."
+  },
+  {
     "date": "2026-10-24",
     "title": "Kimi K3.1 Pro and full source refresh",
     "summary": "Added Kimi K3.1 Pro from the Artificial Analysis full catalog and refreshed all enabled sources.",

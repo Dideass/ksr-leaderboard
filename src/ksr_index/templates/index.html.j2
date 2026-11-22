@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <title>KSR · Knowledge, Science, Reasoning</title>
-  <meta name="description" content="A public model leaderboard that measures only knowledge, science, and reasoning, using each benchmark's native input modality and excluding known tool-augmented runs.">
+  <meta name="description" content="A public model leaderboard for knowledge, science, and reasoning, including selected scientific agent benchmarks.">
   <link rel="stylesheet" href="styles.css">
   <script defer src="app.js"></script>
 </head>
@@ -64,7 +64,7 @@
           <span class="hero__word" style="--i:1"><b>S</b>cience</span>
           <span class="hero__word" style="--i:2"><b>R</b>easoning</span>
         </h1>
-        <p class="hero__dek">Agent scores and coding do not measure a model's real intelligence. KSR keeps only knowledge, science, and reasoning — closer to the real experience of talking through a scientific question with the model itself.</p>
+        <p class="hero__dek">Compare models on knowledge, science, and reasoning, including selected scientific tasks with tools.</p>
       </div>
       <div class="hero__readout" aria-label="Leaderboard status">
         <div class="readout__ambient" aria-hidden="true"><span></span></div>
@@ -178,7 +178,7 @@
               <th scope="col">Model</th>
               <th scope="col">Released</th>
               <th scope="col">Coverage</th>
-              <th scope="col">Direct scores</th>
+              <th scope="col">Measured scores</th>
               <th scope="col">Confidence</th>
               <th scope="col" class="score-column">KSR score</th>
             </tr>
@@ -203,7 +203,7 @@
                   <span class="model-link__provider">{{ row.provider }}</span>
                   {{ ne_arrow("model-link__arrow") }}
                 </button>
-                <div class="evidence-bar" aria-label="{{ row.observed_benchmarks }} benchmarks with a direct score">
+                <div class="evidence-bar" aria-label="{{ row.observed_benchmarks }} benchmarks with a measured score">
                   {% for benchmark_id, component in row.components.items() %}
                   <i class="{{ 'is-observed' if component.observed else 'is-missing' }}"
                      style="--segment: {{ component.weight * 100 }}"
@@ -308,7 +308,7 @@
         </header>
         <dl class="model-sheet__facts">
           <div><dt>Coverage</dt><dd>{{ row.coverage | percent }}</dd></div>
-          <div><dt>Direct benchmarks</dt><dd>{{ row.observed_benchmarks }}/{{ active_benchmarks | length }}</dd></div>
+          <div><dt>Measured benchmarks</dt><dd>{{ row.observed_benchmarks }}/{{ active_benchmarks | length }}</dd></div>
           <div><dt>Evidence families</dt><dd>{{ row.evidence_families }}</dd></div>
           <div><dt>Shared anchors</dt><dd>{{ row.anchor_comparisons }}</dd></div>
           <div><dt>Confidence</dt><dd>{{ {'high':'High','medium':'Medium','low':'Low','insufficient':'Insufficient'}[row.confidence] }}</dd></div>

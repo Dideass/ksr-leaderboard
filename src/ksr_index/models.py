@@ -100,11 +100,11 @@ class Observation:
         except (TypeError, ValueError):
             return 0, 0, 0
 
-    def is_eligible_native_no_tool(self) -> bool:
+    def is_eligible_for_tools(self, allowed_tool_modes: tuple[str, ...]) -> bool:
         return (
             self.protocol_compatible
             and self.modality in {"text", "multimodal", "vision", "grid-visual"}
-            and self.tool_mode == "none"
+            and self.tool_mode in allowed_tool_modes
             and bool(self.benchmark_version)
             and bool(self.endpoint_date)
             and self.reasoning_effort in REASONING_PRIORITY
@@ -113,6 +113,9 @@ class Observation:
             and bool(self.source_url)
             and bool(self.eval_date)
         )
+
+    def is_eligible_native_no_tool(self) -> bool:
+        return self.is_eligible_for_tools(("none",))
 
     def is_eligible_text_no_tool(self) -> bool:
         """Backward-compatible strict text-only predicate for diagnostics."""
@@ -191,6 +194,7 @@ class BenchmarkSpec:
     special_transform: str = ""
     source_url: str = ""
     notes: str = ""
+    allowed_tool_modes: tuple[str, ...] = ("none",)
 
     @property
     def weights(self) -> dict[str, float]:

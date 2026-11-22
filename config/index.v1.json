@@ -1,5 +1,5 @@
 {
-  "version": "3.6.1",
+  "version": "4.0.0",
   "dimensions": {
     "general_knowledge": "Factual knowledge",
     "scientific_knowledge": "Academic and professional knowledge",
@@ -10,7 +10,7 @@
     "epistemic_reliability": "Epistemic reliability"
   },
   "settings": {
-    "scoring_revision": "bt-2026-09-06-published-rank-aa-lifecycle",
+    "scoring_revision": "bt-2026-11-22-frontier-agentic-v4",
     "pairwise_budget_units": 84.0,
     "prior_sigma": 2.0,
     "entry_min_coverage": 0.4,
@@ -40,17 +40,17 @@
       {
         "id": "knowledge_or_science",
         "benchmarks": [
-          "hle",
-          "gpqa_diamond",
-          "critpt",
-          "aa_omniscience"
+          "hle_diamond",
+          "terminal_bench_science",
+          "critpt_v2",
+          "aa_omniscience_v11"
         ]
       },
       {
         "id": "novel_or_synthesis",
         "benchmarks": [
           "livebench_reasoning",
-          "livebench_math",
+          "mysterymechanism",
           "livebench_data_analysis",
           "aa_lcr",
           "arc_agi_2",
@@ -62,8 +62,8 @@
   },
   "benchmarks": [
     {
-      "id": "hle",
-      "title": "Humanity's Last Exam",
+      "id": "hle_diamond",
+      "title": "HLE-Diamond — AA",
       "dimension": "scientific_knowledge",
       "status": "active",
       "metric_type": "canonical",
@@ -72,22 +72,23 @@
       "weights": {
         "index": 0.15
       },
-      "source_url": "https://artificialanalysis.ai/evaluations/humanitys-last-exam",
-      "notes": "Artificial Analysis 2,158-question text-only run; no tools."
+      "source_url": "https://artificialanalysis.ai/evaluations/hle-diamond",
+      "notes": "Artificial Analysis HLE-Diamond: 1,000 questions, including 272 with images when supported; no tools."
     },
     {
-      "id": "gpqa_diamond",
-      "title": "GPQA Diamond — AA 5× pass@1",
+      "id": "terminal_bench_science",
+      "title": "Terminal-Bench-Science — Vals",
       "dimension": "scientific_reasoning",
       "status": "active",
-      "metric_type": "multiple_choice",
-      "chance_baseline": 0.25,
-      "source_platform": "gpqa",
+      "metric_type": "pass_rate",
+      "chance_baseline": 0,
+      "source_platform": "vals",
       "weights": {
         "index": 0.1
       },
-      "source_url": "https://artificialanalysis.ai/evaluations/gpqa-diamond",
-      "notes": "AA 198-question Diamond set, 5 repeats, no tools."
+      "source_url": "https://www.vals.ai/benchmarks/terminal-bench-science",
+      "allowed_tool_modes": ["agentic"],
+      "notes": "Vals scientific workflows in a terminal; agent tools are enabled."
     },
     {
       "id": "gdp_pdf",
@@ -104,8 +105,8 @@
       "notes": "AA All-pass: 100 professional document tasks across 10 domains, 5 attempts per task. Every criterion must pass. Extracted text for all models plus page images for image-capable models; single turn, no tools or browsing. No synthetic confidence interval from correlated repeats."
     },
     {
-      "id": "critpt",
-      "title": "CritPt — Research Physics, No Tools",
+      "id": "critpt_v2",
+      "title": "CritPt v2 — Research Physics",
       "dimension": "scientific_reasoning",
       "status": "active",
       "metric_type": "pass_rate",
@@ -114,26 +115,28 @@
       "weights": {
         "index": 0.15
       },
-      "source_url": "https://artificialanalysis.ai/evaluations/critpt",
-      "notes": "70 challenges × 5 repeats. Answers may be Python functions, but the model has no code-execution tool."
+      "source_url": "https://artificialanalysis.ai/evaluations/critpt-v2",
+      "allowed_tool_modes": ["code_execution"],
+      "notes": "70 revised challenges; code execution in an offline sandbox."
     },
     {
-      "id": "livebench_math",
-      "title": "LiveBench Mathematics — 2026-06-25",
+      "id": "mysterymechanism",
+      "title": "MysteryMechanism — Vals",
       "dimension": "mathematical_reasoning",
       "status": "active",
       "metric_type": "canonical",
       "chance_baseline": 0,
-      "source_platform": "livebench",
+      "source_platform": "vals",
       "weights": {
         "index": 0.1
       },
-      "source_url": "https://livebench.ai/v1/",
-      "notes": "Equal-weight mean of AMPS_Hard, integrals_with_game, math_comp, and olympiad."
+      "source_url": "https://www.vals.ai/benchmarks/mysterymechanism",
+      "allowed_tool_modes": ["agentic"],
+      "notes": "222 hidden mechanisms; shell and bounded experiments."
     },
     {
       "id": "livebench_reasoning",
-      "title": "LiveBench Reasoning — 2026-06-25",
+      "title": "LiveBench 2.0 — Reasoning",
       "dimension": "novel_reasoning",
       "status": "active",
       "metric_type": "canonical",
@@ -142,11 +145,11 @@
       "weights": {
         "index": 0.1
       },
-      "source_url": "https://livebench.ai/v1/"
+      "source_url": "https://livebench.ai/"
     },
     {
       "id": "livebench_data_analysis",
-      "title": "LiveBench Data Analysis — 2026-06-25",
+      "title": "LiveBench 2.0 — Data Analysis",
       "dimension": "context_reasoning",
       "status": "active",
       "metric_type": "canonical",
@@ -155,8 +158,8 @@
       "weights": {
         "index": 0.05
       },
-      "source_url": "https://livebench.ai/v1/",
-      "notes": "Equal-weight mean of consecutive_events, tablejoin, and tablereformat."
+      "source_url": "https://livebench.ai/",
+      "notes": "LiveBench 2.0 data analysis category."
     },
     {
       "id": "aa_lcr",
@@ -173,8 +176,8 @@
       "notes": "AA-LCR v1.1: 100 long-document questions, 3 repeats; no tools."
     },
     {
-      "id": "aa_omniscience",
-      "title": "AA-Omniscience — Knowledge & Hallucination",
+      "id": "aa_omniscience_v11",
+      "title": "AA-Omniscience v1.1 — Knowledge & Hallucination",
       "dimension": "epistemic_reliability",
       "status": "active",
       "metric_type": "signed_index",

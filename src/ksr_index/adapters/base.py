@@ -257,6 +257,10 @@ def build_adapter(source: dict[str, Any], aliases: AliasRegistry) -> SourceAdapt
         from .arc_prize import ArcPrizeLeaderboardAdapter
 
         return ArcPrizeLeaderboardAdapter(source, aliases)
+    if adapter_type == "vals_leaderboard_html":
+        from .vals import ValsLeaderboardAdapter
+
+        return ValsLeaderboardAdapter(source, aliases)
     raise AdapterError(f"unknown adapter type: {adapter_type}")
 
 

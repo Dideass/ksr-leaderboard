@@ -44,7 +44,7 @@ def _json_value_after(text: str, key: str) -> Any:
         raise AdapterError(f"Artificial Analysis payload has invalid {key}") from exc
 
 
-AA_SCORE_FIELDS = ("hle", "gpqa", "critpt", "lcr", "omniscience", "gdp_pdf")
+AA_SCORE_FIELDS = ("hle", "gpqa", "critpt", "lcr", "omniscience", "gdp_pdf", "hle_diamond", "critpt_v2")
 
 
 def extract_aa_catalog_manifest(text: str) -> dict[str, str]:
@@ -78,6 +78,8 @@ def normalize_aa_row(row: dict[str, Any]) -> dict[str, Any]:
         ),
         **{field: row.get(field) for field in AA_SCORE_FIELDS},
         "gdp_pdf": row.get("gdp_pdf", row.get("gdpPdfAllPass")),
+        "hle_diamond": row.get("hle_diamond", row.get("hleDiamond")),
+        "critpt_v2": row.get("critpt_v2", row.get("critptAgentic")),
         "input_modality_image": row.get("input_modality_image", row.get("inputModalityImage")),
     }
 
@@ -184,6 +186,8 @@ class ArtificialAnalysisHtmlAdapter(SourceAdapter):
                 release_date=release_date,
             )
             alias = self.aliases.resolve(self.source_id, name)
+            if alias is None and self.source_id == "aa_v5_public_measurements":
+                alias = self.aliases.resolve("aa_public_measurements", name)
             if alias:
                 identity = {
                     **identity,
@@ -249,7 +253,7 @@ class ArtificialAnalysisHtmlAdapter(SourceAdapter):
                             "eval_date": result.retrieved_at[:10],
                             "retrieved_at": result.retrieved_at,
                             "split": spec.get("split", "default"),
-                            "tool_mode": "none",
+                            "tool_mode": spec.get("tool_mode", "none"),
                             "modality": modality,
                             "protocol_hash": spec.get("protocol_hash", ""),
                             "raw_hash": result.sha256,

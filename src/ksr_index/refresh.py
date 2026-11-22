@@ -138,7 +138,7 @@ def refresh_source(root: Path, source: dict[str, Any]) -> dict[str, Any]:
     timeout_seconds = float(source.get("timeout_seconds", 60.0))
     response = _http_get(url, timeout_seconds)
     extras: dict[str, Any] = {}
-    if source_id == "aa_public_measurements":
+    if source.get("adapter") == "artificial_analysis_html":
         content = response.content
         if source.get("full_catalog", False):
             manifest = extract_aa_catalog_manifest(content.decode("utf-8"))

@@ -59,6 +59,7 @@ def load_index_config(path: str | Path) -> IndexConfig:
             special_transform=item.get("special_transform", ""),
             source_url=item.get("source_url", ""),
             notes=item.get("notes", ""),
+            allowed_tool_modes=tuple(item.get("allowed_tool_modes", ["none"])),
         )
         for item in payload["benchmarks"]
     }

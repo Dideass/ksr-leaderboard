@@ -47,7 +47,7 @@ def select_model_observations(
     grouped: dict[tuple[str, str], list[NormalizedObservation]] = defaultdict(list)
     for observation in observations:
         spec = active.get(observation.benchmark_id)
-        if spec is None or not observation.is_eligible_native_no_tool():
+        if spec is None or not observation.is_eligible_for_tools(spec.allowed_tool_modes):
             continue
         grouped[(observation.family_id, observation.benchmark_id)].append(
             normalize_observation(observation, spec)

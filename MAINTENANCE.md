@@ -4,26 +4,26 @@ Read `AGENTS.md`, `config/index.v1.json`, and `config/sources.json` first. The J
 
 ## Current basket and source contracts
 
-Version 3.6.1, scoring revision `bt-2026-09-06-published-rank-aa-lifecycle`, retains professional document reasoning at 10%. Keep the existing anchors, effort-first family selection, and missing-score policy. Order ranks by published KSR score descending, with entity ID breaking exact ties. Anchor self-comparison remains excluded; internal latent ability is not the public sort key.
+Version 4.0.0, scoring revision `bt-2026-11-22-frontier-agentic-v4`, retains professional document reasoning at 10%. Keep the existing anchors, effort-first family selection, and missing-score policy. Agentic tools are eligible only for the benchmarks explicitly allowing them. Order ranks by published KSR score descending, with entity ID breaking exact ties. Anchor self-comparison remains excluded.
 
 | Benchmark ID | Weight | Source | Contract |
 | --- | --- | --- | --- |
-| `hle` | 15% | AA | 2,158 text-only questions, no tools |
-| `critpt` | 15% | AA | 70 research physics tasks × 5 repeats, no execution tool |
-| `gpqa_diamond` | 10% | AA | 198 Diamond questions × 5 repeats, no tools |
+| `hle_diamond` | 15% | AA | 1,000 questions, images where supported, no tools |
+| `critpt_v2` | 15% | AA | 70 revised physics tasks × 5 repeats, offline code execution |
+| `terminal_bench_science` | 10% | Vals | Scientific terminal workflows, agent harness |
 | `gdp_pdf` | 10% | AA | All-pass, 100 tasks × 5 attempts, native document inputs, no tools |
-| `aa_omniscience` | 10% | AA | Signed knowledge/hallucination index; existing floor-zero transform |
+| `aa_omniscience_v11` | 10% | AA | Revised 3,000-question signed index; existing floor-zero transform |
 | `aa_lcr` | 5% | AA | v1.1, 100 questions × 3 repeats, no tools |
-| `livebench_math` | 10% | LiveBench | Frozen 2026-06-25 task columns in source config |
-| `livebench_reasoning` | 10% | LiveBench | Same frozen question-set version |
-| `livebench_data_analysis` | 5% | LiveBench | Same frozen question-set version |
+| `mysterymechanism` | 10% | Vals | 222 mechanisms; shell and bounded experiments |
+| `livebench_reasoning` | 10% | LiveBench | 2.0 release 2026-11-06 reasoning |
+| `livebench_data_analysis` | 5% | LiveBench | Same 2.0 release, data analysis |
 | `arc_agi_2` | 10% | ARC Prize | Verified CoT, semi-private 120 tasks; no custom/tool systems |
 
 ### GDP.pdf ingestion
 
 The source is `https://artificialanalysis.ai/evaluations/gdp-pdf`. It exposes an initial chart selection and a public full-catalog manifest. `ksr refresh` follows that manifest with the same decoding used by the site's browser loader and freezes the normalized full catalog at `data/frozen/aa_measurements.json`. The decoder dependency is `cryptography`; no account credential is involved. The manifest asset path and key change over time and must be discovered from the page, never hardcoded.
 
-The complete catalog also supplies the other five AA benchmarks. Each imported score requires its configured canonical token-count key. Keep `deprecated` and `deleted` separate: a deprecated endpoint's published measurement remains eligible, while an explicitly deleted row is excluded. The current GDP.pdf field mapping is:
+The complete catalog also supplies HLE-Diamond, CritPt v2, AA-LCR and AA-Omniscience v1.1. Each imported score requires its configured canonical token-count key. Keep `deprecated` and `deleted` separate: a deprecated endpoint's published measurement remains eligible, while an explicitly deleted row is excluded. The current GDP.pdf field mapping is:
 
 - Public score: `gdpPdfAllPass`, a proportion from 0 to 1.
 - Frozen score and benchmark ID: `gdp_pdf`.
@@ -54,10 +54,10 @@ If the entry-point executable is not on PATH, use `$env:PYTHONPATH = 'src'` and 
 
 Check these results before committing:
 
-1. All three remote sources (LiveBench, AA, ARC) were downloaded. Every enabled source in `data/state/sources.json` has status `ok`, zero consecutive failures, and a recent check time. Ingest failures can retain old observations, so a successful process exit alone is insufficient.
-2. Inspect all six AA benchmark counts, including older endpoints and the newest models. Guards require HLE/GPQA >= 500, CritPt/Omniscience >= 400, LCR >= 350, and GDP.pdf >= 50 measured configurations. Offline ingest enforces these too; the source also requires >= 2,000 observations and retains an 85% drop guard. Investigate coverage losses; never lower guards simply to make a failing refresh pass.
+1. All five remote sources (LiveBench, AA, two Vals boards, ARC) were downloaded. Every enabled source in `data/state/sources.json` has status `ok`, zero consecutive failures, and a recent check time. Ingest failures can retain old observations, so a successful process exit alone is insufficient.
+2. Inspect all five AA benchmark counts. New v4 benchmark guards use the independent November 2026 baseline: HLE-Diamond and CritPt v2 >= 100, Omniscience v1.1 >= 150, LCR >= 350, and GDP.pdf >= 50 measured configurations. The AA source requires >= 800 observations and retains an 85% drop guard. These are distinct protocols, not reduced guards for old versions. Investigate coverage losses; never lower guards to make a failing refresh pass.
 3. Inspect new names across sources. Add identity overrides to `data/manual/model_aliases.csv` when inference would split one family or join distinct models. Never select a configuration because its score is higher.
-4. Review `artifacts/data/manifest.json` and `ranking.json`: ten active benchmarks, total weight 100%, method ready, frozen anchors present, expected entry groups, no retired source rows. AA now supplies 65% of published benchmark weight; this concentration is deliberate.
+4. Review `artifacts/data/manifest.json` and `ranking.json`: ten active benchmarks, total weight 100%, method ready, frozen anchors present, expected entry groups, no retired source rows. Verify source protocols and per-benchmark tool permissions.
 5. Add a truthful release entry to `config/changelog.json`, then rebuild. A basket, protocol, or scoring change also requires an index version/scoring revision update. Ordinary fresh scores on the same protocol do not require changing anchors or weights.
 6. Synchronize `docs/` from the final `artifacts/site/`, preserving `docs/.nojekyll`. Verify the benchmark headers, model detail score/source links, and release history in the generated page. Assert that ranked rows have non-increasing public scores and that HTML rows agree with the JSON export. Do not hand-edit generated HTML/JSON.
 

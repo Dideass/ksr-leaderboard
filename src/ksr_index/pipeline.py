@@ -29,7 +29,7 @@ from .storage import (
 )
 
 
-INGEST_SCHEMA_VERSION = 9
+INGEST_SCHEMA_VERSION = 10
 
 
 def _load_sources(path: Path) -> dict[str, Any]:
@@ -184,7 +184,7 @@ def build_artifacts(
         if (
             spec is None
             or spec.status not in {"active", "shadow"}
-            or not observation.is_eligible_native_no_tool()
+            or not observation.is_eligible_for_tools(spec.allowed_tool_modes)
         ):
             continue
         item = normalize_observation(observation, spec)
@@ -206,7 +206,9 @@ def build_artifacts(
         "method_hash": method_hash,
         "observation_count": len(observations),
         "eligible_observation_count": sum(
-            item.is_eligible_native_no_tool() for item in observations
+            item.benchmark_id in config.benchmarks
+            and item.is_eligible_for_tools(config.benchmarks[item.benchmark_id].allowed_tool_modes)
+            for item in observations
         ),
         "unmapped_models": sorted(
             {

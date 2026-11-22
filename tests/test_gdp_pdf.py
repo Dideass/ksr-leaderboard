@@ -20,7 +20,7 @@ from ksr_index.refresh import _decode_aa_catalog, refresh_source
 class GdpPdfTests(unittest.TestCase):
     def setUp(self):
         config = json.loads(Path("config/sources.json").read_text(encoding="utf-8"))
-        self.source = next(s for s in config["sources"] if s["id"] == "aa_public_measurements")
+        self.source = next(s for s in config["sources"] if s["id"] == "aa_v5_public_measurements")
         self.source = {**self.source, "score_fields": {"gdp_pdf": {
             **self.source["score_fields"]["gdp_pdf"], "minimum_models": 1
         }}}

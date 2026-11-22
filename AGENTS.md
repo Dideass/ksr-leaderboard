@@ -7,7 +7,7 @@ KSR is a static leaderboard. Scores come from frozen snapshots and a manual CSV.
 - `config/index.v1.json` — ten-benchmark basket, weights, anchors, entry rules
 - `config/sources.json` — ingest adapters and frozen snapshot paths
 - `config/changelog.json` — homepage release history (newest first)
-- `data/frozen/` — LiveBench, Artificial Analysis (six benchmarks), ARC
+- `data/frozen/` — LiveBench 2.0, Artificial Analysis, Vals, ARC
 - `data/manual/observations.csv` — hand-added scores
 - `data/manual/model_aliases.csv` — identity overrides
 - `data/state/observations.jsonl` — merged observation store used by `ksr build`
@@ -37,7 +37,8 @@ ksr build
 - HLE uses only Artificial Analysis scores.
 - GDP.pdf is active at 10%, ID `gdp_pdf`, dimension `context_reasoning`, entry group `novel_or_synthesis`. Use only AA's `gdpPdfAllPass` (normalized as `gdp_pdf`), requiring canonical token key `gdpPdf`. Never substitute criterion Mean Pass, GDPval, agent runs, or a different evaluator's result.
 - GDP.pdf uses 100 tasks × 5 attempts, one turn, no browsing/tools. Record `multimodal` for image-capable endpoints and `text` for the rest. Do not invent confidence intervals from the 500 correlated attempts.
-- The current revision is v3.6.1 / `bt-2026-09-06-published-rank-aa-lifecycle`; the retired academic multiple-choice slot has been removed. Do not restore historical benchmark integrations from old commits or cached exports.
+- The current revision is v4.0.0 / `bt-2026-11-22-frontier-agentic-v4`; the retired academic multiple-choice slot has been removed. Do not restore historical benchmark integrations from old commits or cached exports.
+- Tool-using observations count only where the benchmark explicitly permits their tool mode. GDP.pdf remains no-tool. Do not mislabel agentic runs as no-tool.
 - Rank by the published KSR score descending, then entity ID for exact ties. The anchor score excludes self-comparison, so latent ability order can differ from published score order.
 - AA `deprecated` is lifecycle metadata, not a deletion or an invalid score. Preserve measured older endpoints; only explicit `deleted: true` excludes a catalog row. Never collapse these flags in frozen snapshots.
 - Enforce per-benchmark coverage guards on AA refresh and offline ingest. Do not lower thresholds to conceal missing data. Reparse after adapter changes by incrementing `INGEST_SCHEMA_VERSION`.

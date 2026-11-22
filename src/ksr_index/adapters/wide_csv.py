@@ -63,7 +63,8 @@ class CategoryMeanCsvAdapter(SourceAdapter):
                 inferred = public_model_identity(
                     name=source_model_name,
                     slug=source_model_name,
-                    release_date=str(self.source.get("eval_date") or ""),
+                    release_date=(result.retrieved_at[:10] if self.source.get("snapshot_endpoint")
+                                  else str(self.source.get("eval_date") or "")),
                 )
             for benchmark_id, columns in groups.items():
                 values = []
@@ -91,7 +92,8 @@ class CategoryMeanCsvAdapter(SourceAdapter):
                         metric=self.source.get("metric", "canonical"),
                         retrieved_at=result.retrieved_at,
                         raw_hash=result.sha256,
-                        eval_date=self.source.get("eval_date"),
+                        eval_date=(result.retrieved_at[:10] if self.source.get("snapshot_endpoint")
+                                   else self.source.get("eval_date")),
                         split=self.source.get("split", "default"),
                         identity=inferred,
                     )

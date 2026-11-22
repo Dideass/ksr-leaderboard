@@ -9,44 +9,34 @@
       "source_tier": "benchmark_host"
     },
     {
-      "id": "livebench_release",
+      "id": "livebench_v2_release",
       "adapter": "category_mean_csv",
       "enabled": true,
-      "path": "data/frozen/livebench_table_2026_06_25.csv",
-      "url": "https://livebench.ai/v1/table_2026_06_25.csv",
-      "public_url": "https://livebench.ai/v1/",
-      "benchmark_version": "2026-06-25",
+      "path": "data/frozen/livebench_2_2026_11_06.csv",
+      "url": "https://livebench.ai/data/20261106/table.csv",
+      "public_url": "https://livebench.ai/",
+      "benchmark_version": "2.0-2026-11-06",
       "model_column": "model",
       "infer_public_identity": true,
+      "snapshot_endpoint": true,
       "category_columns": {
         "livebench_reasoning": [
-          "theory_of_mind",
-          "zebra_puzzle",
-          "spatial",
-          "logic_with_navigation"
-        ],
-        "livebench_math": [
-          "AMPS_Hard",
-          "integrals_with_game",
-          "math_comp",
-          "olympiad"
+          "reasoning"
         ],
         "livebench_data_analysis": [
-          "consecutive_events",
-          "tablejoin",
-          "tablereformat"
+          "data_analysis"
         ]
       },
       "metric": "canonical",
-      "eval_date": "2026-06-25",
-      "minimum_rows": 100,
+      "eval_date": "2026-11-06",
+      "minimum_rows": 40,
       "source_tier": "benchmark_host",
       "tool_mode": "none",
       "modality": "text",
-      "protocol_hash": "livebench-2026-06-25-selected-category-task-means"
+      "protocol_hash": "livebench-2-2026-11-06-reasoning-and-data-analysis"
     },
     {
-      "id": "aa_public_measurements",
+      "id": "aa_v5_public_measurements",
       "adapter": "artificial_analysis_html",
       "enabled": true,
       "path": "data/frozen/aa_measurements.json",
@@ -55,30 +45,32 @@
       "payload_key": "defaultData",
       "source_tier": "independent",
       "timeout_seconds": 120,
-      "minimum_rows": 2000,
+      "minimum_rows": 800,
       "minimum_retained_fraction": 0.85,
       "score_fields": {
-        "hle": {
-          "field": "hle",
-          "minimum_models": 500,
-          "token_key": "hle",
-          "version": "aa-hle-text-2158-2026-08",
+        "hle_diamond": {
+          "field": "hle_diamond",
+          "minimum_models": 100,
+          "token_key": "hleDiamond",
+          "version": "aa-hle-diamond-1000-2026-10",
           "metric": "canonical",
-          "sample_size": 2158,
-          "modality": "text",
-          "protocol_hash": "aa-hle-text-only-2158-no-tools",
-          "source_url": "https://artificialanalysis.ai/evaluations/humanitys-last-exam"
+          "sample_size": 1000,
+          "modality_from_image_support": true,
+          "protocol_hash": "aa-hle-diamond-1000-no-tools",
+          "source_url": "https://artificialanalysis.ai/evaluations/hle-diamond"
         },
-        "critpt": {
-          "field": "critpt",
-          "minimum_models": 400,
-          "token_key": "critpt",
-          "version": "aa-canonical-70x5-2026-08",
+        "critpt_v2": {
+          "field": "critpt_v2",
+          "minimum_models": 100,
+          "token_key": "critptAgentic",
+          "version": "aa-critpt-v2-70x5-2026-10",
           "metric": "pass_rate",
           "sample_size": 350,
           "modality": "text",
-          "protocol_hash": "aa-critpt-70-challenges-5-repeat-no-tools",
-          "source_url": "https://artificialanalysis.ai/evaluations/critpt"
+          "estimate_interval": false,
+          "tool_mode": "code_execution",
+          "protocol_hash": "aa-critpt-v2-70-challenges-code-execution",
+          "source_url": "https://artificialanalysis.ai/evaluations/critpt-v2"
         },
         "aa_lcr": {
           "field": "lcr",
@@ -91,28 +83,17 @@
           "protocol_hash": "aa-lcr-v1.1-100-questions-3-repeat-no-tools-luna-medium",
           "source_url": "https://artificialanalysis.ai/evaluations/artificial-analysis-long-context-reasoning"
         },
-        "aa_omniscience": {
+        "aa_omniscience_v11": {
           "field": "omniscience",
-          "minimum_models": 400,
+          "minimum_models": 150,
           "token_key": "omniscience",
-          "version": "aa-omniscience-6000-2026-08",
+          "version": "aa-omniscience-v1.1-3000-2026-10",
           "metric": "signed_index",
           "scale": 1,
           "unit": "percent",
           "modality": "text",
-          "protocol_hash": "aa-omniscience-6000-no-tools",
+          "protocol_hash": "aa-omniscience-v1.1-3000-no-tools",
           "source_url": "https://artificialanalysis.ai/evaluations/omniscience"
-        },
-        "gpqa_diamond": {
-          "field": "gpqa",
-          "minimum_models": 500,
-          "token_key": "gpqa",
-          "version": "aa-gpqa-diamond-198x5-2026-08",
-          "metric": "multiple_choice",
-          "sample_size": 990,
-          "modality": "text",
-          "protocol_hash": "aa-gpqa-diamond-198-5-repeat-no-tools",
-          "source_url": "https://artificialanalysis.ai/evaluations/gpqa-diamond"
         },
         "gdp_pdf": {
           "field": "gdp_pdf",
@@ -130,6 +111,37 @@
         }
       },
       "full_catalog": true
+    },
+    {
+      "id": "vals_terminal_science",
+      "adapter": "vals_leaderboard_html",
+      "enabled": true,
+      "path": "data/frozen/vals_terminal_science.html",
+      "url": "https://www.vals.ai/benchmarks/terminal-bench-science",
+      "public_url": "https://www.vals.ai/benchmarks/terminal-bench-science",
+      "benchmark_id": "terminal_bench_science",
+      "benchmark_version": "vals-terminal-bench-science-0.1",
+      "score_column": 3,
+      "minimum_rows": 35,
+      "source_tier": "independent",
+      "tool_mode": "agentic",
+      "modality": "text",
+      "protocol_hash": "vals-terminal-bench-science-0.1-agentic"
+    },
+    {
+      "id": "vals_mysterymechanism",
+      "adapter": "vals_leaderboard_html",
+      "enabled": true,
+      "path": "data/frozen/vals_mysterymechanism.html",
+      "url": "https://www.vals.ai/benchmarks/mysterymechanism",
+      "public_url": "https://www.vals.ai/benchmarks/mysterymechanism",
+      "benchmark_id": "mysterymechanism",
+      "benchmark_version": "vals-mysterymechanism-2026-11",
+      "minimum_rows": 25,
+      "source_tier": "independent",
+      "tool_mode": "agentic",
+      "modality": "text",
+      "protocol_hash": "vals-mysterymechanism-222-bounded-experiments-agentic"
     },
     {
       "id": "arc_agi_2_verified_cot",

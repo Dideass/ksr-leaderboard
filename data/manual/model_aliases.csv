@@ -260,3 +260,8 @@ aa_public_measurements,"Mistral Large 4 Preview",mistral,mistral-large-4,mistral
 livebench_release,mistral-large-4-high,mistral,mistral-large-4-high,mistral/mistral-large-4,Mistral Large 4,2026-10-06,high,true,false,,,,
 livebench_release,muse-wonder-1.0-max,meta,muse-wonder-1.0-max,meta/muse-wonder,Muse Wonder,2026-10-12,max,true,false,,,,
 livebench_release,nemotron-3.5-lightning-30b-a3b,nvidia,nemotron-3-5-lightning,nvidia/nemotron-3.5-lightning,Nemotron 3.5 Lightning,2026-08-11,default,true,false,,,,
+livebench_v2_release,muse-wonder-1.0,meta,muse-wonder-1.0,meta/muse-wonder,Muse Wonder,2026-10-12,default,true,false,,,,
+livebench_v2_release,mimo-v2.6-pro,xiaomi,mimo-v2-6-pro,xiaomi/mimo-v2.6-pro,MiMo V2.6 Pro,2026-11-22,default,true,false,,,,
+livebench_v2_release,nemotron-super-vl-3.5,nvidia,nemotron-3-5-super-vl,nvidia/nemotron-3.5-super-vl,Nemotron 3.5 Super VL,2026-10-15,default,true,false,,,,
+livebench_v2_release,nemotron-super-vl-3.5-nvfp4,nvidia,nemotron-3-5-super-vl-nvfp4,nvidia/nemotron-3.5-super-vl,Nemotron 3.5 Super VL NVFP4,2026-10-15,default,true,false,,,,
+livebench_v2_release,step-5-preview,stepfun,step-5-preview,stepfun/step-5-preview,Step 5 Preview,2026-09-18,default,true,false,,,,

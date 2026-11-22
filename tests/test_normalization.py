@@ -20,7 +20,7 @@ class NormalizationTests(unittest.TestCase):
         self.assertAlmostEqual(fixed_endpoint_score(64), 64.0)
 
     def test_omniscience_zero_floor(self):
-        spec = self.config.benchmarks["aa_omniscience"]
+        spec = self.config.benchmarks["aa_omniscience_v11"]
         self.assertEqual(normalize_value(-12, spec), 0.0)
         self.assertEqual(normalize_value(42, spec), 42.0)
 
