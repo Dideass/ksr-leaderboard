@@ -265,3 +265,7 @@ livebench_v2_release,mimo-v2.6-pro,xiaomi,mimo-v2-6-pro,xiaomi/mimo-v2.6-pro,MiM
 livebench_v2_release,nemotron-super-vl-3.5,nvidia,nemotron-3-5-super-vl,nvidia/nemotron-3.5-super-vl,Nemotron 3.5 Super VL,2026-10-15,default,true,false,,,,
 livebench_v2_release,nemotron-super-vl-3.5-nvfp4,nvidia,nemotron-3-5-super-vl-nvfp4,nvidia/nemotron-3.5-super-vl,Nemotron 3.5 Super VL NVFP4,2026-10-15,default,true,false,,,,
 livebench_v2_release,step-5-preview,stepfun,step-5-preview,stepfun/step-5-preview,Step 5 Preview,2026-09-18,default,true,false,,,,
+aa_v5_public_measurements,Amazon Ergo,amazon,amazon-ergo,amazon/ergo-1.0,Amazon Ergo 1.0,2026-12-01,default,true,false,,,,
+livebench_v2_release,ergo-1.0,amazon,ergo-1.0,amazon/ergo-1.0,Amazon Ergo 1.0,2026-12-01,default,true,false,,,,
+aa_v5_public_measurements,"Quasar 1.2 358B (Max, Based on GLM-5.3)",multiversecomputing,quasar-1-2-358b,multiversecomputing/quasar-1.2-358b,Quasar 1.2 358B,2026-10-07,max,true,false,,,,
+aa_v5_public_measurements,"Quasar 438B (Max, Based on GLM-5.2)",multiversecomputing,quasar-438b,multiversecomputing/quasar-438b,Quasar 438B,2026-08-10,max,true,false,,,,

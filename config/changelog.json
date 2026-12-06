@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-06",
+    "title": "December model and benchmark refresh",
+    "summary": "Refreshed all benchmark sources and added recent model measurements, including MiniMax-M4, GLM-5.4 and Amazon Ergo 1.0.",
+    "body": "All five enabled remote sources refreshed successfully. Artificial Analysis published a complete catalog of 778 configurations and 1,395 eligible benchmark observations. The unchanged LiveBench 2.0 question set has 45 model rows; Vals provides 50 Terminal-Bench-Science and 36 MysteryMechanism observations; ARC provides 264 verified-CoT observations. Newly represented models include MiniMax-M4, GLM-5.4, Amazon Ergo 1.0, Qwen4 35B A3B, Ling 3.2 Flash and Tencent Hy4 Flash. Amazon Ergo is reconciled across AA, LiveBench and Vals; Quasar identities are attributed to Multiverse Computing. AA removed previously published AA-LCR measurements for Gemini 4 Carbon and Step 5 while adding Step 5 Preview; unreported scores remain blank. The ten-benchmark basket, method, weights and anchors are unchanged. The refreshed leaderboard contains 385 model families, 85 ranked models and no unmapped identities."
+  },
+  {
     "date": "2026-11-22",
     "title": "KSR 4.0: frontier science and reasoning",
     "summary": "Updated benchmark versions and added Vals scientific agent evaluations.",
