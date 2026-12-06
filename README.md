@@ -42,7 +42,7 @@ KSR keeps that idea, with frozen benchmark weights and a frozen set of anchor mo
 
 A model gets an official rank only if it covers enough of the basket (at least 40% of the weight, 5 benchmarks, 3 dimensions, and both a knowledge/science board and a novel/synthesis board). GDP.pdf belongs to context reasoning and the novel/synthesis entry group. Thin evidence still appears as a row, without a total.
 
-Version 4.0.0 introduces the revised benchmark basket and benchmark-specific agent tool permissions. Ranks follow published KSR scores descending, with entity ID breaking exact ties. Scores exclude anchor self-comparisons. The scoring revision is `bt-2026-11-22-frontier-agentic-v4`. Scores across revisions are not directly comparable.
+Version 4.1.0 replaces the reference anchors with twelve model families from twelve providers, each covering at least 80% of the benchmark weight in the 2026-12-06 snapshot. Version 4.0 introduced the benchmark basket and benchmark-specific agent tool permissions. Ranks follow published KSR scores descending, with entity ID breaking exact ties. Scores exclude anchor self-comparisons. The scoring revision is `bt-2026-12-06-diverse-anchors-v4.1`. Scores across revisions are not directly comparable.
 
 ## Build
 

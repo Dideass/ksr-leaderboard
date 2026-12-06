@@ -4,7 +4,7 @@ Read `AGENTS.md`, `config/index.v1.json`, and `config/sources.json` first. The J
 
 ## Current basket and source contracts
 
-Version 4.0.0, scoring revision `bt-2026-11-22-frontier-agentic-v4`, retains professional document reasoning at 10%. Keep the existing anchors, effort-first family selection, and missing-score policy. Agentic tools are eligible only for the benchmarks explicitly allowing them. Order ranks by published KSR score descending, with entity ID breaking exact ties. Anchor self-comparison remains excluded.
+Version 4.1.0, scoring revision `bt-2026-12-06-diverse-anchors-v4.1`, retains professional document reasoning at 10% and uses the 2026-12-06 diverse anchor set. Keep the existing anchors, effort-first family selection, and missing-score policy. Agentic tools are eligible only for the benchmarks explicitly allowing them. Order ranks by published KSR score descending, with entity ID breaking exact ties. Anchor self-comparison remains excluded.
 
 | Benchmark ID | Weight | Source | Contract |
 | --- | --- | --- | --- |

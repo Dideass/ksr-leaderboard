@@ -1,5 +1,5 @@
 {
-  "version": "4.0.0",
+  "version": "4.1.0",
   "dimensions": {
     "general_knowledge": "Factual knowledge",
     "scientific_knowledge": "Academic and professional knowledge",
@@ -10,7 +10,7 @@
     "epistemic_reliability": "Epistemic reliability"
   },
   "settings": {
-    "scoring_revision": "bt-2026-11-22-frontier-agentic-v4",
+    "scoring_revision": "bt-2026-12-06-diverse-anchors-v4.1",
     "pairwise_budget_units": 84.0,
     "prior_sigma": 2.0,
     "entry_min_coverage": 0.4,
@@ -21,20 +21,20 @@
     "confidence_high_min_coverage": 0.8,
     "confidence_high_min_benchmarks": 7,
     "confidence_medium_min_coverage": 0.5,
-    "anchor_version": "2026-08-18-a",
+    "anchor_version": "2026-12-06-a",
     "anchors": [
-      "anthropic/claude-opus-5",
-      "anthropic/claude-opus-4.8",
-      "google/gemini-3.7-flash",
-      "google/gemini-3.1-pro-preview",
-      "openai/gpt-5.6-sol",
-      "openai/gpt-5.5-pro",
-      "openai/gpt-5.4-pro",
-      "xai/grok-4.6",
-      "xai/grok-4.5",
-      "moonshot/kimi-k3",
+      "openai/gpt-6.2-astra",
+      "anthropic/claude-fable-5.2",
+      "google/gemini-4-neon",
+      "moonshot/kimi-k3.1-pro",
+      "meta/muse-wonder",
+      "xai/grok-4.7",
       "alibaba/qwen3.8-max",
-      "deepseek/deepseek-v4-pro"
+      "deepseek/deepseek-v4.1-flash",
+      "thinking-machines/inkling-2-small",
+      "amazon/ergo-1.0",
+      "stepfun/step-5-preview",
+      "nvidia/nemotron-3.5-super-vl"
     ],
     "entry_groups": [
       {
