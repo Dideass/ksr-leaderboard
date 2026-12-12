@@ -1,62 +1,62 @@
 {
   "config_warnings": [],
-  "data_hash": "3ffba2b5b4c4eff5d4a4fac52016583545c0d92dc66235ad616f37d43e1a9acd",
-  "eligible_observation_count": 1835,
-  "generated_at": "2026-12-06T12:04:58+00:00",
+  "data_hash": "efba3e8208c646f2707527d4dde9fcb709f3b50fda0947584ed2f64d8d9c9b1a",
+  "eligible_observation_count": 1923,
+  "generated_at": "2026-12-12T02:06:03+00:00",
   "governance": [
     {
       "benchmark_id": "hle_diamond",
-      "model_count": 209,
+      "model_count": 229,
       "notes": "Artificial Analysis HLE-Diamond: 1,000 questions, including 272 with images when supported; no tools.",
       "saturation_review_signal": false,
       "status": "active",
       "title": "HLE-Diamond — AA",
-      "top10_iqr": 5.375,
-      "top10_median": 70.19999999999999
+      "top10_iqr": 4.775000000000006,
+      "top10_median": 73.0
     },
     {
       "benchmark_id": "terminal_bench_science",
-      "model_count": 50,
+      "model_count": 51,
       "notes": "Vals scientific workflows in a terminal; agent tools are enabled.",
       "saturation_review_signal": false,
       "status": "active",
       "title": "Terminal-Bench-Science — Vals",
-      "top10_iqr": 18.21249999999999,
-      "top10_median": 58.57
+      "top10_iqr": 16.784999999999997,
+      "top10_median": 63.57
     },
     {
       "benchmark_id": "gdp_pdf",
-      "model_count": 297,
+      "model_count": 317,
       "notes": "AA All-pass: 100 professional document tasks across 10 domains, 5 attempts per task. Every criterion must pass. Extracted text for all models plus page images for image-capable models; single turn, no tools or browsing. No synthetic confidence interval from correlated repeats.",
       "saturation_review_signal": true,
       "status": "active",
       "title": "GDP.pdf — AA All-pass, No Tools",
-      "top10_iqr": 1.25,
-      "top10_median": 32.1
+      "top10_iqr": 0.8500000000000014,
+      "top10_median": 32.7
     },
     {
       "benchmark_id": "critpt_v2",
-      "model_count": 173,
+      "model_count": 193,
       "notes": "70 revised challenges; code execution in an offline sandbox.",
       "saturation_review_signal": true,
       "status": "active",
       "title": "CritPt v2 — Research Physics",
-      "top10_iqr": 0.4285714285714448,
+      "top10_iqr": 0.285714285714306,
       "top10_median": 83.7142857142857
     },
     {
       "benchmark_id": "mysterymechanism",
-      "model_count": 36,
+      "model_count": 38,
       "notes": "222 hidden mechanisms; shell and bounded experiments.",
       "saturation_review_signal": false,
       "status": "active",
       "title": "MysteryMechanism — Vals",
-      "top10_iqr": 5.520000000000003,
-      "top10_median": 48.425
+      "top10_iqr": 6.075000000000003,
+      "top10_median": 49.325
     },
     {
       "benchmark_id": "livebench_reasoning",
-      "model_count": 45,
+      "model_count": 47,
       "notes": "",
       "saturation_review_signal": true,
       "status": "active",
@@ -66,12 +66,12 @@
     },
     {
       "benchmark_id": "livebench_data_analysis",
-      "model_count": 45,
+      "model_count": 47,
       "notes": "LiveBench 2.0 data analysis category.",
       "saturation_review_signal": true,
       "status": "active",
       "title": "LiveBench 2.0 — Data Analysis",
-      "top10_iqr": 2.1499999999999915,
+      "top10_iqr": 1.9999999999999858,
       "top10_median": 83.30000000000001
     },
     {
@@ -86,7 +86,7 @@
     },
     {
       "benchmark_id": "aa_omniscience_v11",
-      "model_count": 183,
+      "model_count": 203,
       "notes": "",
       "saturation_review_signal": false,
       "status": "active",
@@ -96,7 +96,7 @@
     },
     {
       "benchmark_id": "arc_agi_2",
-      "model_count": 264,
+      "model_count": 265,
       "notes": "Official ARC Prize verified CoT rows on the semi-private 120-task board. Custom, synthesis, refinement, Kaggle, and tool-using systems are excluded.",
       "saturation_review_signal": true,
       "status": "active",
@@ -124,26 +124,26 @@
     ],
     "benchmark_participants": {
       "aa_lcr": 74,
-      "aa_omniscience_v11": 83,
+      "aa_omniscience_v11": 85,
       "arc_agi_2": 36,
-      "critpt_v2": 82,
-      "gdp_pdf": 85,
-      "hle_diamond": 84,
-      "livebench_data_analysis": 42,
-      "livebench_reasoning": 42,
-      "mysterymechanism": 33,
-      "terminal_bench_science": 39
+      "critpt_v2": 84,
+      "gdp_pdf": 87,
+      "hle_diamond": 86,
+      "livebench_data_analysis": 44,
+      "livebench_reasoning": 44,
+      "mysterymechanism": 35,
+      "terminal_bench_science": 40
     },
-    "candidate_models": 385,
-    "comparison_circle_models": 85,
-    "insufficient_count": 300,
+    "candidate_models": 391,
+    "comparison_circle_models": 87,
+    "insufficient_count": 304,
     "method": "weighted_bradley_terry",
     "method_ready": true,
     "missing_policy": "no_imputation_no_penalty_no_weight_transfer",
-    "pairwise_comparisons": 20102,
+    "pairwise_comparisons": 21050,
     "rank_policy": "published_score_descending_then_entity_id",
-    "ranked_count": 85,
-    "ranked_models": 85,
+    "ranked_count": 87,
+    "ranked_models": 87,
     "representative_policy": "highest_reasoning_effort_then_source_then_date",
     "requested_anchors": [
       "openai/gpt-6.2-astra",
@@ -159,15 +159,15 @@
       "stepfun/step-5-preview",
       "nvidia/nemotron-3.5-super-vl"
     ],
-    "row_count": 385
+    "row_count": 391
   },
   "method_hash": "f57d5c46299bf90791c4b5bacf00f3e624c2642d100334276840a8dfbd93a2fd",
-  "observation_count": 1835,
+  "observation_count": 1923,
   "parquet": {
     "error": "",
     "written": true
   },
-  "snapshot_id": "v4.1.0-f57d5c46-3ffba2b5",
+  "snapshot_id": "v4.1.0-f57d5c46-efba3e82",
   "sources": {
     "aa_v5_public_measurements": {
       "aliases_sha256": "93b4867b897c08ba0af023e5386a36b246f64b986eeac44bcfcdb48451fb85f4",
@@ -176,12 +176,12 @@
       "excluded_model_names": [],
       "exclusion_notes": {},
       "last_modified": "",
-      "raw_path": "data\\raw\\aa_v5_public_measurements\\fec8f40a790f1be8c88e898d011b04a4a27d7ebe090e8ecc63047bfd93da4377.json",
+      "raw_path": "data\\raw\\aa_v5_public_measurements\\2971e05b5d55b1e5b7cc1a1c4f37029db00b569e87af787bee6478cbf41e85b2.json",
       "reparsed_from_cache": false,
-      "retrieved_at": "2026-12-06T09:15:42+00:00",
-      "row_count": 1395,
-      "sha256": "fec8f40a790f1be8c88e898d011b04a4a27d7ebe090e8ecc63047bfd93da4377",
-      "source_config_sha256": "cac6beac3612a26169e3801afada6f90f82873b96be127e3757b3e233790f44f",
+      "retrieved_at": "2026-12-12T02:05:10+00:00",
+      "row_count": 1475,
+      "sha256": "2971e05b5d55b1e5b7cc1a1c4f37029db00b569e87af787bee6478cbf41e85b2",
+      "source_config_sha256": "482d16bea63dee401e54b0787b8d997e853cede45db82c302bc14115aca0d48e",
       "status": "ok"
     },
     "arc_agi_2_verified_cot": {
@@ -191,12 +191,12 @@
       "excluded_model_names": [],
       "exclusion_notes": {},
       "last_modified": "",
-      "raw_path": "data\\raw\\arc_agi_2_verified_cot\\af6ac015c7b6fba0184065a1273a43cce563f691219f623350df04149e397682.json",
+      "raw_path": "data\\raw\\arc_agi_2_verified_cot\\b4560bff4597b7f5e91610c9c019b7e9028f0d916b55a170a0fbf1fea56263e3.json",
       "reparsed_from_cache": false,
-      "retrieved_at": "2026-12-06T09:15:43+00:00",
-      "row_count": 264,
-      "sha256": "af6ac015c7b6fba0184065a1273a43cce563f691219f623350df04149e397682",
-      "source_config_sha256": "1309007ffae1ab601587df5a2616fb803a719817417bff226f1728528fa3e7d2",
+      "retrieved_at": "2026-12-12T02:05:11+00:00",
+      "row_count": 265,
+      "sha256": "b4560bff4597b7f5e91610c9c019b7e9028f0d916b55a170a0fbf1fea56263e3",
+      "source_config_sha256": "b0afd97ef33e1f28efb20120ff076749235b48a1e87751489e9b01f43b15cffa",
       "status": "ok"
     },
     "livebench_v2_release": {
@@ -206,12 +206,12 @@
       "excluded_model_names": [],
       "exclusion_notes": {},
       "last_modified": "",
-      "raw_path": "data\\raw\\livebench_v2_release\\ee11484bf9cc22ace1e637f316be764e31d6581af977bd55fa10fe17b7a3b1fa.csv",
+      "raw_path": "data\\raw\\livebench_v2_release\\e26731b8ac6f5d33afa2ed886c11b10c716762beab128accc729ef8861cc5083.csv",
       "reparsed_from_cache": false,
-      "retrieved_at": "2026-12-06T09:15:42+00:00",
-      "row_count": 90,
-      "sha256": "ee11484bf9cc22ace1e637f316be764e31d6581af977bd55fa10fe17b7a3b1fa",
-      "source_config_sha256": "11baccc1af6a1d641e926aee8c0744b0166b88bac4900cacaa8cee1defa698c7",
+      "retrieved_at": "2026-12-12T02:05:10+00:00",
+      "row_count": 94,
+      "sha256": "e26731b8ac6f5d33afa2ed886c11b10c716762beab128accc729ef8861cc5083",
+      "source_config_sha256": "66d7c1fb47a3ed9e9bff901cddcbfdc94ef7761723e81b9b3f0ade27495d5b1e",
       "status": "ok"
     },
     "manual_observations": {
@@ -223,10 +223,10 @@
       "last_modified": "",
       "raw_path": "data\\raw\\manual_observations\\ad630bc8095e382f389e8c065930bdea582e0ef0b8e79037f304ad58309b8f06.csv",
       "reparsed_from_cache": false,
-      "retrieved_at": "2026-12-06T09:15:42+00:00",
+      "retrieved_at": "2026-12-12T02:05:10+00:00",
       "row_count": 0,
       "sha256": "ad630bc8095e382f389e8c065930bdea582e0ef0b8e79037f304ad58309b8f06",
-      "source_config_sha256": "2c36378fdade5c10ee099b5c7a54673510f8e05fd510c2d4f691ade34ac41f85",
+      "source_config_sha256": "f31c4dc48a8621c9f53e4dfe6332e9ee71c256139a42e41a2eb7f2b63250e4fc",
       "status": "ok"
     },
     "vals_mysterymechanism": {
@@ -236,12 +236,12 @@
       "excluded_model_names": [],
       "exclusion_notes": {},
       "last_modified": "",
-      "raw_path": "data\\raw\\vals_mysterymechanism\\9f1d0bccdc167e07f9909649d0581fd0e4ba745fe37b8fa1ed1c09a4307fbbc3.bin",
+      "raw_path": "data\\raw\\vals_mysterymechanism\\cc33e138c158a28be3b6583af04157e4658f5cdd12475f74bb2e98a7b7b86f8f.bin",
       "reparsed_from_cache": false,
-      "retrieved_at": "2026-12-06T09:15:43+00:00",
-      "row_count": 36,
-      "sha256": "9f1d0bccdc167e07f9909649d0581fd0e4ba745fe37b8fa1ed1c09a4307fbbc3",
-      "source_config_sha256": "4c034146a62de15f2c2c28749e1c85847207ea1070abef2116d534748ba7a571",
+      "retrieved_at": "2026-12-12T02:05:11+00:00",
+      "row_count": 38,
+      "sha256": "cc33e138c158a28be3b6583af04157e4658f5cdd12475f74bb2e98a7b7b86f8f",
+      "source_config_sha256": "512fed21a8d632073d6cd976ab57c2f877f7b88277914eb2707bb171b094240f",
       "status": "ok"
     },
     "vals_terminal_science": {
@@ -251,12 +251,12 @@
       "excluded_model_names": [],
       "exclusion_notes": {},
       "last_modified": "",
-      "raw_path": "data\\raw\\vals_terminal_science\\d7bfbc8a71ac1a6178066e0e2153fef1d343170cd90fc80bf84bd5906dfdb676.bin",
+      "raw_path": "data\\raw\\vals_terminal_science\\dec17c51da555f489c314d576232fbaf6480ed6063f9f0f0ca89fdd96b10080b.bin",
       "reparsed_from_cache": false,
-      "retrieved_at": "2026-12-06T09:15:43+00:00",
-      "row_count": 50,
-      "sha256": "d7bfbc8a71ac1a6178066e0e2153fef1d343170cd90fc80bf84bd5906dfdb676",
-      "source_config_sha256": "d8b71cb58976f099d252ac695af635c69e6e09ef2dd3da47654194bc83b44d35",
+      "retrieved_at": "2026-12-12T02:05:11+00:00",
+      "row_count": 51,
+      "sha256": "dec17c51da555f489c314d576232fbaf6480ed6063f9f0f0ca89fdd96b10080b",
+      "source_config_sha256": "3df98171094a727aca407a2612593fc0df37a5c752a67376391f4372f2584ffb",
       "status": "ok"
     }
   },

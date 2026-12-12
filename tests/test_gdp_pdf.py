@@ -14,7 +14,7 @@ from ksr_index.adapters.artificial_analysis import ArtificialAnalysisHtmlAdapter
 from ksr_index.adapters.base import AdapterError, AliasRegistry, FetchResult
 from ksr_index.config import load_index_config
 from ksr_index.consensus import select_model_observations
-from ksr_index.refresh import _decode_aa_catalog, refresh_source
+from ksr_index.refresh import _aa_evaluation_catalog, _decode_aa_catalog, refresh_source
 
 
 class GdpPdfTests(unittest.TestCase):
@@ -52,6 +52,14 @@ class GdpPdfTests(unittest.TestCase):
         item = selected["openai/gpt-6-astra"]["gdp_pdf"]
         self.assertAlmostEqual(item.score, 33.2)
         self.assertEqual(item.observation.reasoning_effort, "max")
+
+    def test_persistent_is_same_family_and_higher_effort_than_max(self):
+        observations = self.parse([self.row("max", 0.40), self.row("persistent", 0.31)])
+        selected = select_model_observations(observations, load_index_config("config/index.v1.json"))
+        self.assertEqual(list(selected), ["openai/gpt-6-astra"])
+        item = selected["openai/gpt-6-astra"]["gdp_pdf"]
+        self.assertEqual(item.observation.reasoning_effort, "persistent")
+        self.assertAlmostEqual(item.score, 31.0)
 
     def test_only_measured_all_pass_is_imported_and_zero_is_real(self):
         unmeasured = self.row()
@@ -108,7 +116,7 @@ class GdpPdfTests(unittest.TestCase):
         snapshot = root / ".tmp_aa_gdp_test.json"
         snapshot.unlink(missing_ok=True)
         self.addCleanup(lambda: snapshot.unlink(missing_ok=True))
-        source = {**self.source, "path": snapshot.name}
+        source = {**self.source, "path": snapshot.name, "evaluation_api_catalog": False}
         with patch("ksr_index.refresh._http_get", side_effect=[
             httpx.Response(200, content=page.encode()), httpx.Response(200, content=encrypted)
         ]) as get:
@@ -141,6 +149,33 @@ class GdpPdfTests(unittest.TestCase):
     def test_bad_catalog_key_or_payload_is_rejected(self):
         with self.assertRaises(AdapterError):
             _decode_aa_catalog(b"broken", "00" * 32)
+
+    def test_new_evaluation_api_preserves_tokens_and_rejects_mismatches(self):
+        key = bytes(range(32))
+        row = {**self.row(), "id": "model-1"}
+        row.pop("canonicalEvalTokenCounts")
+        payload = json.dumps({"models": [row]}).encode()
+        encrypted = AESGCM(key).encrypt(hashlib.sha256(key).digest()[:12], gzip.compress(payload), None)
+        flight = '1:' + json.dumps({"manifest": {"path": "/data/test.txt", "key": key.hex()}})
+        page = '<script>self.__next_f.push(' + json.dumps([1, flight]) + ')</script>'
+        measurement = {"id": "model-1", "slug": row["slug"], "score": 0.332,
+                       "tokenCounts": {"inputTokens": 123}, "deprecated": True}
+        def download(item):
+            return [httpx.Response(200, content=encrypted), httpx.Response(200, json=[item])]
+        with patch("ksr_index.refresh._http_get", side_effect=download(measurement)):
+            frozen = _aa_evaluation_catalog(page, self.source, 1)
+        record = json.loads(frozen)["models"][0]
+        self.assertEqual(record["evaluation_measurements"]["gdp_pdf"]["tokenCounts"], {"inputTokens": 123})
+        self.assertNotIn("canonicalEvalTokenCounts", record)
+        self.assertTrue(record["deprecated"])
+        self.assertEqual(len(self.parse([record])), 1)
+        for invalid in [{**measurement, "score": 0.9}, {**measurement, "id": "unknown"}]:
+            with self.subTest(invalid=invalid), patch("ksr_index.refresh._http_get", side_effect=download(invalid)):
+                with self.assertRaises(AdapterError):
+                    _aa_evaluation_catalog(page, self.source, 1)
+        with patch("ksr_index.refresh._http_get", side_effect=download({**measurement, "tokenCounts": None})):
+            with self.assertRaisesRegex(AdapterError, "too few measured rows"):
+                _aa_evaluation_catalog(page, self.source, 1)
 
 
 if __name__ == "__main__":

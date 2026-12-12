@@ -77,7 +77,7 @@ def reasoning_effort(name: str, slug: str = "", explicit: str = "") -> str:
     if explicit:
         value = explicit.strip().lower().replace("extra high", "xhigh")
         value = value.replace("extra-high", "xhigh")
-        if value in {"none", "default", "low", "medium", "high", "xhigh", "max"}:
+        if value in {"none", "default", "low", "medium", "high", "xhigh", "max", "persistent"}:
             return value
     lowered = name.lower()
     parenthetical = " ".join(re.findall(r"\(([^)]*)\)", lowered))
@@ -88,6 +88,8 @@ def reasoning_effort(name: str, slug: str = "", explicit: str = "") -> str:
     effort_text = parenthetical
     if "effort" in lowered:
         effort_text += " " + lowered
+    if re.search(r"\bpersistent\b", effort_text):
+        return "persistent"
     if re.search(r"\b(?:xhigh|extra[ -]?high)\b", effort_text):
         return "xhigh"
     if re.search(r"\bmax(?:imum)?\b", effort_text):
@@ -100,6 +102,7 @@ def reasoning_effort(name: str, slug: str = "", explicit: str = "") -> str:
         return "low"
     compact = re.sub(r"[^a-z0-9]+", "-", f"{lowered} {slug.lower()}").strip("-")
     for suffix, effort in (
+        ("-persistent", "persistent"),
         ("-max-effort", "max"),
         ("-xhigh-effort", "xhigh"),
         ("-extra-high-effort", "xhigh"),

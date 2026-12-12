@@ -21,13 +21,13 @@ Version 4.1.0, scoring revision `bt-2026-12-06-diverse-anchors-v4.1`, retains pr
 
 ### GDP.pdf ingestion
 
-The source is `https://artificialanalysis.ai/evaluations/gdp-pdf`. It exposes an initial chart selection and a public full-catalog manifest. `ksr refresh` follows that manifest with the same decoding used by the site's browser loader and freezes the normalized full catalog at `data/frozen/aa_measurements.json`. The decoder dependency is `cryptography`; no account credential is involved. The manifest asset path and key change over time and must be discovered from the page, never hardcoded.
+The source is `https://artificialanalysis.ai/evaluations/gdp-pdf`. The evaluation page exposes an initial chart selection, while AA's homepage publishes the full-catalog manifest. `ksr refresh` follows that manifest with the same decoding used by the site's browser loader, joins the official evaluation endpoints by model ID, and freezes the normalized full catalog at `data/frozen/aa_measurements.json`. The decoder dependency is `cryptography`; no account credential is involved. The manifest asset path and key change over time and must be discovered from the page, never hardcoded.
 
-The complete catalog also supplies HLE-Diamond, CritPt v2, AA-LCR and AA-Omniscience v1.1. Each imported score requires its configured canonical token-count key. Keep `deprecated` and `deleted` separate: a deprecated endpoint's published measurement remains eligible, while an explicitly deleted row is excluded. The current GDP.pdf field mapping is:
+The evaluation endpoints supply HLE-Diamond, CritPt v2, AA-LCR and AA-Omniscience v1.1. Each imported score requires the corresponding endpoint's published `tokenCounts`; where the full catalog provides the score, verify equality. Legacy snapshots use the configured canonical token-count key. Keep `deprecated` and `deleted` separate: a deprecated endpoint's published measurement remains eligible, while an explicitly deleted row is excluded. The current GDP.pdf field mapping is:
 
 - Public score: `gdpPdfAllPass`, a proportion from 0 to 1.
 - Frozen score and benchmark ID: `gdp_pdf`.
-- Measurement provenance: `canonicalEvalTokenCounts.gdpPdf` (frozen as `canonical_eval_token_counts`).
+- Measurement provenance: the GDP.pdf endpoint's `tokenCounts`, frozen unchanged in `evaluation_measurements.gdp_pdf` alongside its score, model ID and source URL. Legacy snapshots use `canonicalEvalTokenCounts.gdpPdf`.
 - Input capability: `inputModalityImage` (frozen as `input_modality_image`). True means extracted text plus rendered page images; false means extracted text only.
 - Metric: an attempt passes only if every atomic criterion passes. Use neither `macroCriterionPassRate` nor GDPval Elo. Do not mix AA and Surge implementations.
 - Sample size metadata: 500 attempts, grouped within 100 tasks. `estimate_interval: false` avoids treating those attempts as independent. Leave unpublished intervals blank.

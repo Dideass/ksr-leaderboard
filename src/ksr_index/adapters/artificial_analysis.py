@@ -76,6 +76,7 @@ def normalize_aa_row(row: dict[str, Any]) -> dict[str, Any]:
         "canonical_eval_token_counts": (
             row.get("canonical_eval_token_counts") or row.get("canonicalEvalTokenCounts") or {}
         ),
+        "evaluation_measurements": row.get("evaluation_measurements") or {},
         **{field: row.get(field) for field in AA_SCORE_FIELDS},
         "gdp_pdf": row.get("gdp_pdf", row.get("gdpPdfAllPass")),
         "hle_diamond": row.get("hle_diamond", row.get("hleDiamond")),
@@ -211,6 +212,7 @@ class ArtificialAnalysisHtmlAdapter(SourceAdapter):
                     },
                 }
             token_counts = row.get("canonical_eval_token_counts") or {}
+            measurements = row.get("evaluation_measurements") or {}
             for benchmark_id, spec in fields.items():
                 field = str(spec.get("field") or benchmark_id)
                 value = row.get(field)
@@ -218,6 +220,13 @@ class ArtificialAnalysisHtmlAdapter(SourceAdapter):
                     continue
                 token_key = str(spec.get("token_key") or field)
                 has_token_counts = token_key in token_counts
+                measurement = measurements.get(benchmark_id)
+                if isinstance(measurement, dict):
+                    has_token_counts = (
+                        measurement.get("score") == value
+                        and isinstance(measurement.get("tokenCounts"), dict)
+                        and bool(measurement["tokenCounts"])
+                    )
                 if spec.get("require_token_counts", True) and not has_token_counts:
                     continue
                 unit = str(spec.get("unit", "proportion"))
@@ -262,7 +271,8 @@ class ArtificialAnalysisHtmlAdapter(SourceAdapter):
                             "sample_size": sample_size,
                             "protocol_compatible": True,
                             "notes": " ".join(filter(None, [
-                                _aa_notes(name, has_token_counts), spec.get("notes", "")
+                                ("AA evaluation endpoint score and published token counts." if measurement
+                                 else _aa_notes(name, has_token_counts)), spec.get("notes", "")
                             ])),
                         }
                     )

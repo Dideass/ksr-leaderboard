@@ -72,7 +72,7 @@ def _clean_display_name(value: str) -> str:
         name = re.sub(r"\s+max\s+effort$", "", name, flags=re.IGNORECASE).strip()
     else:
         name = re.sub(
-            r"\s+(default|low|medium|high|xhigh|max)(?:\s+effort)?$",
+            r"\s+(default|low|medium|high|xhigh|max|persistent)(?:\s+effort)?$",
             "",
             name,
             flags=re.IGNORECASE,

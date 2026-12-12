@@ -45,6 +45,7 @@
       "payload_key": "defaultData",
       "source_tier": "independent",
       "timeout_seconds": 120,
+      "evaluation_api_catalog": true,
       "minimum_rows": 800,
       "minimum_retained_fraction": 0.85,
       "score_fields": {

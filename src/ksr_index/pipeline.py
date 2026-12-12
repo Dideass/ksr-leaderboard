@@ -29,7 +29,7 @@ from .storage import (
 )
 
 
-INGEST_SCHEMA_VERSION = 10
+INGEST_SCHEMA_VERSION = 12
 
 
 def _load_sources(path: Path) -> dict[str, Any]:

@@ -21,6 +21,7 @@ REASONING_PRIORITY = {
     "high": 4,
     "xhigh": 5,
     "max": 6,
+    "persistent": 7,
 }
 
 

@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-12",
+    "title": "December source refresh and new models",
+    "summary": "Refreshed all benchmark sources and added GPT-6.3 Astra and Muse Ember 1.1.",
+    "body": "All five remote sources refreshed successfully. The Artificial Analysis full catalog contains 799 configurations and 1,475 measured observations across the five active AA benchmarks. The homepage catalog is now joined by model ID to the official evaluation endpoints, with published token data preserved and available catalog scores cross-checked. GPT-6.3 Astra's Persistent effort is grouped into the same model family and selected above Max according to AA's published effort level. LiveBench retains the November 6 question set and contains 47 models; Vals provides 51 Terminal-Bench-Science and 38 MysteryMechanism observations; ARC provides 265 verified-CoT observations. The leaderboard contains 391 model families, 87 ranked models and all 12 anchors, with no unmapped identities. The benchmark basket, weights, anchors and effort-first selection rule are unchanged."
+  },
+  {
     "date": "2026-12-06",
     "title": "KSR 4.1: refreshed reference anchors",
     "summary": "Updated the frozen anchor set with twelve well-covered model families from twelve providers.",
